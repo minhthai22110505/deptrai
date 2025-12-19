@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Chi tiết tin</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<nav class="main-nav">
+  <a href="index.html">Trang chủ</a>
+  <a href="category.html">Tin tức</a>
+</nav>
+
+<article class="block" style="max-width:800px;margin:20px auto">
+  <div style="font-size:13px;margin-bottom:10px">
+    Trang chủ / Tin tức / Chi tiết
+  </div>
+
+  <h1 id="post-title"></h1>
+  <p><i id="post-date"></i></p>
+  <p id="post-content"></p>
+</article>
+
+<footer>MTTQ Phú Hòa Đông</footer>
+
+<script src="js/data.js"></script>
+<script src="js/render.js"></script>
+<script>
+  renderPost();
+</script>
+<h1 id="post-title"></h1>
+<p><i id="post-date"></i></p>
+<p id="post-content"></p>
+<script src="js/render.js"></script>
+<script>
+  renderPost();
+</script>
+</body>
+</html>

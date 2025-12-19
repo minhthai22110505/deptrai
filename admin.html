@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Đăng bài</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<nav class="main-nav">
+  <a href="index.html">Trang chủ</a>
+  <a href="category.html">Tin tức</a>
+</nav>
+
+<main class="main">
+
+  <section class="block" style="max-width:600px">
+
+    <h2>Đăng bài viết</h2>
+
+    <label>Tiêu đề</label><br>
+    <input id="title" style="width:100%"><br><br>
+
+    <label>Ngày đăng</label><br>
+    <input id="date" placeholder="dd/mm/yyyy" style="width:100%"><br><br>
+
+    <label>Mô tả ngắn</label><br>
+    <textarea id="desc" style="width:100%;height:60px"></textarea><br><br>
+
+    <label>Nội dung chi tiết</label><br>
+    <textarea id="content" style="width:100%;height:150px"></textarea><br><br>
+
+    <button onclick="submitPost()">Đăng bài</button>
+
+  </section>
+
+</main>
+
+<footer>ADMIN - MTTQ Phú Hòa Đông</footer>
+
+<script>
+async function submitPost() {
+  await fetch("http://localhost:3000/api/posts", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      title: document.getElementById("title").value,
+      date: document.getElementById("date").value,
+      desc: document.getElementById("desc").value,
+      content: document.getElementById("content").value
+    })
+  });
+
+  alert("Đã đăng bài thành công");
+}
+</script>
+
+</body>
+</html>
